@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>返回 KASD.AI 工作室</title>
+<p id="status">準備返回工作室的串接帳號頁。</p>
+<a id="return" hidden>返回工作室</a>
+<script>
+const target=new URL('http://127.0.0.1:3741/social/callback');
+const received=new URL(location.href);
+for(const key of ['code','state','error']){
+  const value=received.searchParams.get(key);
+  if(value) target.searchParams.set(key,value);
+}
+if(target.searchParams.has('state')){
+  history.replaceState(null,'',received.pathname);
+  const link=document.getElementById('return');
+  link.href=target.href;
+  link.hidden=false;
+  location.replace(target.href);
+}else{
+  document.getElementById('status').textContent='目前沒有授權回呼可處理。請從工作室開始連結帳號。';
+}
+</script>
+</html>
+
